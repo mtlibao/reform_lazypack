@@ -37,7 +37,7 @@
 
 ## 製作與鳴謝
 
-本懶人包由 **一坪半** 和 **李薇婷** [@bao_mtli](https://instagram.com/bao_mtli) 🍭 聯手製作，內容整合自 **We Are X** [@we_are_x_hk](https://instagram.com/we_are_x_hk) 《就保安局性罪行法律改革諮詢之意見書》。
+本懶人包由 **一坪半性別空間** [@onebookhalf_genderspace](https://www.instagram.com/onebookhalf_genderspace) 和 **李薇婷** [@bao_mtli](https://www.instagram.com/bao_mtli) 🍭 聯手製作，內容整合自 **We Are X** [@we_are_x_hk](https://instagram.com/we_are_x_hk) 《就保安局性罪行法律改革諮詢之意見書》。
 
 完整參考資料（法例條文、學術文獻、立法會文件、機構報告）詳見頁面內「參考資料」一節。
 
