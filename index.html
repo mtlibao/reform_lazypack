@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>性罪行法例改革懶人包：七條問題與行動篇</title>
+<style>
+  :root{
+    --paper:#F2EEE6; --ink:#3B3A36; --soft:#6E6A61;
+    --green:#14543A; --green2:#1F7A4D; --lav:#8A87DB; --lav-d:#6A67C4;
+    --red:#E23B2E; --orange:#EE8140; --blue:#3F86AE;
+    --pill-grey:#E4E1D8; --pill-green:#D9E9DC; --pill-lav:#E4E2F9;
+    --pill-blue:#DBEAF2; --pill-orange:#FAE2D1; --pill-red:#FBE0DB;
+    --card:#FBF9F3; --line:#E1DCCF;
+    --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang HK","Hiragino Sans CNS","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background-color:var(--paper);background-image:none;
+    color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.95;
+    letter-spacing:.035em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 30px 120px}
+  a{color:inherit}
+  b,strong{font-weight:700}
+
+  /* ---------- strips ---------- */
+  .draft{background:var(--red);color:#FFF6F3;padding:10px 30px;font-size:12.5px;
+    letter-spacing:.1em;font-weight:700}
+  .draft span{opacity:.8;font-weight:400}
+
+  .qnav{position:sticky;top:0;z-index:40;background:rgba(242,238,230,.94);
+    display:flex;align-items:center;gap:4px;
+    padding:9px 30px;overflow-x:auto;border-bottom:1px solid var(--line)}
+  .qnav b{font-size:12px;letter-spacing:.14em;color:var(--lav-d);margin-right:12px;
+    white-space:nowrap;font-weight:700}
+  .qnav a{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-decoration:none;
+    padding:5px 11px;border-radius:999px;color:var(--soft)}
+  .qnav a:hover{background:var(--pill-lav);color:var(--lav-d)}
+
+  /* ---------- masthead ---------- */
+  header.top{padding:62px 0 44px}
+  .kicker{font-size:13px;letter-spacing:.18em;color:var(--lav-d);font-weight:700}
+  .part{display:inline-block;background:var(--pill-lav);color:var(--lav-d);font-size:13px;
+    font-weight:700;letter-spacing:.12em;padding:7px 16px;border-radius:999px;margin-top:18px}
+  h1{font-size:clamp(30px,4.6vw,48px);line-height:1.42;margin:20px 0 0;
+    letter-spacing:.04em;font-weight:800;color:var(--green)}
+  .sub{font-size:14.5px;color:var(--soft);margin:16px 0 0;max-width:46em;
+    line-height:1.7;letter-spacing:.01em}
+
+  .clock{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .chip{background:var(--pill-green);color:var(--green);padding:8px 18px;border-radius:999px;
+    font-size:13.5px;font-weight:700;letter-spacing:.05em}
+  .chip.hot{background:var(--red);color:#fff}
+
+  /* ---------- intro panels ---------- */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:8px 0 22px}
+  .legend,.toc{background:var(--card);border-radius:24px;padding:28px 30px 30px}
+  .legend > b,.toc > b{display:block;margin-bottom:18px;font-size:17px;letter-spacing:.06em;
+    color:var(--green);font-weight:800}
+  .legend ul{margin:0;padding:0;list-style:none}
+  .legend li{margin:0 0 14px;font-size:15px;line-height:1.75;padding-left:0}
+  .legend li b{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13.5px;
+    margin-right:8px;letter-spacing:.08em}
+  .legend li:nth-child(1) b{background:var(--pill-grey);color:#33322E}
+  .legend li:nth-child(2) b{background:var(--pill-green);color:var(--green2)}
+  .legend li:nth-child(3) b{background:var(--pill-lav);color:var(--lav-d)}
+  .sw{display:none}
+  .legend p{font-size:13.5px;line-height:1.8;color:var(--soft)}
+
+  .toc ol{margin:0;padding:0;list-style:none;counter-reset:q}
+  .toc li{counter-increment:q;margin:0}
+  .toc li a{display:flex;gap:12px;align-items:baseline;text-decoration:none;
+    padding:7px 0;font-size:15px;line-height:1.6;border:0;font-weight:700;color:var(--ink)}
+  .toc li a::before{content:counter(q);font-size:12.5px;font-weight:700;color:var(--lav-d);
+    background:var(--pill-lav);border-radius:999px;min-width:24px;height:24px;
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    letter-spacing:0;transform:translateY(3px)}
+  .toc li a:hover{color:var(--green)}
+  .toc p{font-size:13px;line-height:1.75;color:var(--soft)}
+
+  .parts{background:var(--pill-lav);border-radius:24px;padding:24px 30px;margin:0 0 20px;
+    font-size:14px;color:#3A3960;line-height:1.85}
+  .parts b{color:var(--lav-d)}
+  .parts p{margin:0 0 8px}
+  .parts p:last-child{margin-bottom:0}
+
+  /* ---------- units ---------- */
+  section.unit{padding:0;margin:0;page-break-before:always}
+  section.unit:first-of-type{page-break-before:auto}
+  .unit-body{padding:64px 0 26px;border-top:1px solid var(--line)}
+  section.unit:first-of-type .unit-body{border-top:none}
+  .qlabel{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .qnum{background:var(--pill-lav);color:var(--lav-d);font-weight:700;font-size:14px;
+    letter-spacing:.14em;padding:5px 16px;border-radius:999px}
+  .qen{font-size:11.5px;letter-spacing:.2em;color:var(--soft);font-weight:700}
+  h2{font-size:clamp(25px,3.3vw,37px);line-height:1.45;margin:0;letter-spacing:.045em;
+    font-weight:800;color:var(--green)}
+  h2 .en{display:block;font-size:14px;font-weight:400;color:var(--soft);
+    margin-top:14px;line-height:1.6;letter-spacing:.01em}
+
+  .row{border:0;padding:0;margin:36px 0}
+  .row h3{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.1em;
+    margin:0 0 14px;padding:6px 18px;border-radius:999px;border:0;
+    background:var(--pill-grey);color:#33322E}
+  .row.now h3{background:var(--pill-lav);color:var(--lav-d)}
+  .row.gov h3{background:var(--pill-blue);color:#26688C}
+  .row.gap h3{background:var(--pill-orange);color:#C7622A}
+  .row.data h3{background:var(--pill-green);color:var(--green2)}
+  .row p{margin:0 0 14px}
+  .row p:last-child{margin-bottom:0}
+  .row p b,.row li b{color:var(--red)}
+  .arrow{font-size:13.5px;color:var(--blue)}
+  .arrow b{color:var(--blue) !important}
+  .src{font-size:12.5px;color:var(--soft);margin-top:14px;line-height:1.75}
+  .src b{color:var(--soft) !important}
+
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin:18px 0 0}
+  .stat div{background:var(--card);border-radius:20px;padding:20px 22px}
+  .stat b{display:block;font-size:34px;line-height:1.2;letter-spacing:.01em;font-weight:800;color:var(--red)}
+  .stat small{display:block;font-size:12.5px;color:var(--soft);margin-top:8px;line-height:1.65}
+
+  /* ---------- opinion card ---------- */
+  .card{border:0;border-radius:26px;background:var(--card);margin:44px 0 0;
+    overflow:hidden;page-break-inside:avoid;box-shadow:0 1px 0 var(--line)}
+  .card > .hd{background:var(--green);color:#F3F7F2;padding:16px 26px;font-size:15px;
+    font-weight:800;letter-spacing:.1em;display:flex;justify-content:space-between;
+    gap:12px;flex-wrap:wrap}
+  .card > .hd span{font-weight:400;opacity:.65;font-size:12.5px;letter-spacing:.1em}
+  .card .bd{padding:30px 28px 32px}
+  .blk{margin:0 0 30px}
+  .blk:last-child{margin-bottom:0}
+  .blk > .lb{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.1em;
+    margin-bottom:14px;padding:6px 18px;border-radius:999px}
+  .lb.k{background:var(--pill-grey);color:#33322E}
+  .lb.g{background:var(--pill-green);color:var(--green2)}
+  .lb.p{background:var(--pill-lav);color:var(--lav-d)}
+
+  .quote{position:relative;border:0;border-radius:0;background:transparent;
+    padding:0 0 0 46px;font-size:16.5px;line-height:2}
+  .quote::before{content:"\201D";position:absolute;left:2px;top:14px;font-size:44px;
+    line-height:0;color:var(--green);font-weight:800}
+  .quote.g::before{color:var(--green2)}
+  .quote.p::before{color:var(--lav-d)}
+  .quote b{color:var(--green)}
+  .quote.p{font-size:15px}
+  .quote em{display:block;margin-top:16px;color:var(--soft);font-style:normal;font-size:14px;
+    background:#F6F2E7;border-radius:16px;padding:14px 18px;line-height:1.85}
+  .quote em::before{content:"\1F4A1  ";}
+  .en-box{margin-top:16px;background:#F5F2EA;border-radius:16px;padding:14px 18px;
+    font-size:13.5px;color:#494640;line-height:1.75;letter-spacing:0}
+  .en-box .tag{display:inline-block;font-size:10px;letter-spacing:.14em;background:#E4E1D8;
+    border:0;border-radius:999px;padding:3px 9px;color:var(--soft);margin-right:9px;vertical-align:2px}
+
+  .where{font-size:14px;background:var(--pill-lav);border:0;border-radius:20px;
+    padding:18px 22px;margin-top:24px;line-height:1.9;color:#3A3960}
+  .where b{color:var(--lav-d)}
+
+  .flag{border:0;background:var(--pill-red);border-radius:20px;padding:18px 22px;
+    font-size:13.5px;margin:24px 0 0;line-height:1.85;color:#7A3A33}
+  .flag b{color:var(--red)}
+
+  .ask{margin:20px 0 0;padding-left:22px}
+  .ask li{margin:9px 0}
+  .ask li b{color:var(--red)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:52px 0 0;font-size:14px;
+    color:var(--soft);page-break-before:always;line-height:1.9}
+  footer b{color:var(--green)}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0 28px}
+  .how div{background:var(--card);border:0;border-radius:20px;padding:18px 22px;
+    color:var(--ink);font-size:14px;line-height:1.75}
+  .how b{display:block;font-size:12.5px;letter-spacing:.14em;color:var(--lav-d);margin-bottom:7px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    body{font-size:16px;line-height:1.9}
+    .panels{grid-template-columns:1fr;gap:16px}
+    .unit-body{padding:44px 0 20px}
+    .card .bd{padding:22px 18px 24px}
+    h2{letter-spacing:.03em}
+  }
+
+  @media print{
+    body{background-image:none;background-color:#fff;font-size:11pt;line-height:1.75}
+    .wrap{max-width:none;padding:0 12mm}
+    .qnav{display:none}
+    .draft{background:#fff;color:#000;border-bottom:1.5px solid #000}
+    .card{box-shadow:none;border:1.5px solid #CFC9BA}
+    a{text-decoration:none}
+  }
+
+  /* --- references & notice --- */
+  .refs ol{margin:0;padding-left:22px}
+  .refs li{margin:0 0 20px;line-height:1.9}
+  .refs .claim{display:block;color:var(--green);font-weight:600;margin-bottom:6px}
+  .refs .cite{display:block;color:var(--ink)}
+  .refs .cite a{color:var(--lav-d);border-bottom:1px solid var(--pill-lav);word-break:break-all}
+  .refs .note{display:block;color:var(--soft);font-size:13.5px;margin-top:4px}
+  .refs .todo{display:inline-block;background:var(--pill-red);color:#A32A20;border-radius:999px;
+    padding:1px 10px;font-size:12.5px;letter-spacing:.06em;margin-right:6px}
+  .notice{background:var(--card);border-radius:26px;padding:30px 34px;margin:30px 0 0}
+  .notice h3{margin:0 0 12px;font-size:16px;color:var(--green)}
+  .notice p{margin:0 0 12px;line-height:1.95}
+  .notice .cred{background:#fff;border-radius:18px;padding:16px 20px;margin:14px 0 0;color:var(--soft)}
+  .notice ul{margin:8px 0 0;padding-left:20px}
+  .notice li{margin:0 0 6px;line-height:1.85}
+</style>
+</head>
+<body>
+
+<nav class="qnav"><b>七條問題</b><a href="#q1">01</a><a href="#q2">02</a><a href="#q3">03</a><a href="#q4">04</a><a href="#q5">05</a><a href="#q6">06</a><a href="#q7">07</a><a href="#refs">參考資料</a><b style="margin-left:18px">行動篇</b><a href="#steps">三步</a><a href="#tmpl">意見書範本</a><a href="#form">回應表格</a><a href="#worry">兩個擔心</a><a href="#send">交出去</a></nav>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="part">第一部分 ／ PART ONE　七條問題</div>
+  <h1>七條問題，看懂這次性罪行法例改革<br>——以及你可以補上的一句話</h1>
+  <p class="sub">Seven questions about Hong Kong’s sexual offences law reform — and the one line you can add.</p>
+  <div class="clock">
+    <div class="chip hot">公眾諮詢截止：2026 年 8 月 5 日</div>
+    <div class="chip">我們基本同意政府方向</div>
+    <div class="chip">我們爭取完善修例細節</div>
+  </div>
+</header>
+
+<div class="panels">
+<div class="legend">
+  <b>怎樣用這份懶人包</b>
+  <ul>
+    <li><span class="sw" style="background:#141414"></span><b>黑字</b>＝可以直接抄進意見書的句子</li>
+    <li><span class="sw" style="background:#1F7A4D"></span><b>綠字</b>＝建議必填，換成你自己的理由（這一句最重要）</li>
+    <li><span class="sw" style="background:#6B4BA8"></span><b>紫字</b>＝告訴你這句話貼進意見書範本的哪一部份</li>
+  </ul>
+  <p style="margin:10px 0 0;color:var(--mute)"><b>關於「倖存者」與「受害人」</b>：本文一律稱經歷性暴力的人為<b>「倖存者」</b>，只有在引述政府文件、官方罪行名稱或範疇名稱時，才保留法律用語<b>「受害人」</b>。兩種說法並置，本身就看得見法律語言與當事人處境之間的距離。你寫意見書時兩者皆可，用你自己說得出口的那一個。</p>
+  <p style="margin:10px 0 0;color:var(--mute)">內容相同的意見書有機會被合併歸納。你可以參考以下句子，但更建議用自己的語氣撰寫——無論最終被歸納或獨立處理，你的提交仍然有效，所以只要有遞交，就已經很重要。</p>
+</div>
+
+<div class="toc">
+  <b>七條問題</b>
+  <ol>
+    <li><a href="#q1">政府是不是什麼都沒做？——不是。</a></li>
+    <li><a href="#q2">如果倖存者是男性、是跨性別，法律怎麼算？</a></li>
+    <li><a href="#q3">不反抗，是不是就等於同意？</a></li>
+    <li><a href="#q4">被侵犯了一百次，法律只計得三次？</a></li>
+    <li><a href="#q5">有人用 AI 把你的臉造成裸照，法律管不管？</a></li>
+    <li><a href="#q6">偷拍是罪行，那支針孔鏡頭本身呢？</a></li>
+    <li><a href="#q7">你走進警署之後，會發生什麼事？</a></li>
+  </ol>
+  <p style="margin:10px 0 0;color:var(--mute);font-size:13.5px">每一條問題的結構都一樣：<b>現行法律 → 政府的立場 → 留下的空白 → 意見卡</b>。看得急的話，直接跳意見卡。</p>
+</div>
+
+</div>
+
+<div class="parts">
+  <p><b>這份材料分兩部分，都在這一頁。</b>你現在看的是第一部分「七條問題」。</p>
+  <p><b>第二部分是「行動篇：三分鐘完成意見書」</b>——三步、最短信件範本、回應表格捷徑、遞交方法。如果你只有三分鐘，直接跳至<a href="#steps">行動篇</a>。</p>
+</div>
+
+<section class="unit" id="q1">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">問題 1</span><span class="qen">QUESTION 1</span></div>
+  <h2>政府是不是什麼都沒做？——不是。<span class="en">Has the government done nothing? Not quite — and saying otherwise costs us the argument.</span></h2>
+
+  <div class="row gov">
+    <h3>政府確實推進了的五件事（範疇五）</h3>
+    <p>① 擴大「指明性罪行」範圍，以保障受害人身分保密；② 禁止就受害人與他人的性經歷作盤問；③ 容許以電視直播方式作證；④ 擴大處置令；⑤ 廢除相關監護權安排。</p>
+    <p>另外，政府自己列出現行法例六項缺陷：不夠清晰明確、罪行受性別限制、按性取向作區分、對兩性處理不一致、刑罰未反映嚴重程度、用詞過時。<b>我們同意這些診斷。</b></p>
+  </div>
+
+  <div class="row now">
+    <h3>為什麼要先說這一段</h3>
+    <p>因為這是真的，而且它使接下來的批評站得住。一份說「政府全錯」的意見書，很容易被歸類為立場表態；一份先認同、再指出差距的意見書，很難不讀。</p>
+  </div>
+
+  <div class="row gap">
+    <h3>用政府自己的六項指導原則接下去問</h3>
+    <p>諮詢文件自訂的六項原則：<b>法例清晰明確／尊重性自主權／保護原則／無分性別／避免基於性傾向作區別／符合《基本法》與人權公約</b>。每一條我們都答「是」——然後追問：</p>
+    <ul class="ask">
+      <li>「無分性別」→ 那為何罪名仍以陽具插入陰道為原型？</li>
+      <li>「尊重性自主權」→ 那為何不寫明無反抗不等於同意？</li>
+      <li>「法例清晰明確」→ 那為何不為「真誠錯誤相信對方同意」設限？</li>
+      <li>「保護原則」→ 那為何兒童持續性侵的檢控漏洞仍在？</li>
+    </ul>
+    <p style="margin-top:10px">這是整份意見書最有力的策略：<b>不另立標準，只要求政府實踐自己的標準。</b></p>
+  </div>
+
+  <div class="card">
+    <div class="hd">意見卡 01 · 同意的部分（開頭就寫這句）<span>Opinion Card 01 · What we agree with</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 可以直接抄的一句</div>
+        <div class="quote">本人支持完善香港的性罪行法例，並贊同諮詢文件所載的六項指導原則，包括法例須清晰明確、尊重性自主權、保護原則、無分性別、避免基於性傾向作出區別，以及符合《基本法》與適用的人權公約。本人亦樂見範疇（五）加強對受害人保護的建議。惟本人認為現時的建議尚未完全實踐上述原則，特別是「無分性別」與「法例清晰明確」兩項，希望當局將其貫徹至條文層面。
+          <div class="en-box"><span class="tag">EN</span>I support the reform of Hong Kong’s sexual offences law and endorse the six guiding principles set out in the consultation paper, namely that the law should be clear and certain, respect sexual autonomy, protect the vulnerable, be gender-neutral, avoid distinctions based on sexual orientation, and comply with the Basic Law and applicable human rights instruments. I also welcome the proposals under Area (5) to strengthen the protection of victims. However, I consider that the current proposals do not yet give full effect to those principles — in particular gender neutrality, and clarity and certainty — and I urge the Administration to carry them through to the level of the statutory provisions.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 換成你自己的理由（建議必填）</div>
+        <div class="quote g">六項原則中，我最在意的是＿＿＿＿＿＿＿＿＿＿，因為＿＿＿＿＿＿＿＿＿＿。
+          <div class="en-box"><span class="tag">EN</span>Of the six principles, the one that matters most to me is ＿＿＿＿＿, because ＿＿＿＿＿.</div>
+        </div>
+      </div>
+      <div class="where"><b>貼去哪裡：意見書範本第二部份開頭</b>（你的立場）；回應表格<b>第 1 題答「是」</b>。這一段寫在意見書最前——寫完它，再接其他問題的意見卡。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="q2">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">問題 2</span><span class="qen">QUESTION 2</span></div>
+  <h2>如果倖存者是男性、是跨性別，法律怎麼算？<span class="en">If the survivor is a man, or a trans person, what does the law call it?</span></h2>
+
+  <div class="row now">
+    <h3>現行法律</h3>
+    <p>「強姦」的定義只涵蓋<b>男性以陽具插入女性陰道</b>。換句話說，男性倖存者、跨性別倖存者、以及以其他身體部分或物件進行的插入，全部不算「強姦」——只能用刑罰較輕的其他罪行處理。</p>
+  </div>
+
+  <div class="row gov">
+    <h3>政府的立場</h3>
+    <p>政府自己在諮詢文件第一章列出六項指導原則，其中兩項正是<b>「無分性別」與「避免基於性傾向而作出區別」</b>，並承認現行法律「罪行受性別限制」、「對兩性的處理不一致」、用詞過時。政府也建議擴闊強姦罪的範圍。</p>
+    <p class="arrow">→ 諮詢文件回應表格第 1 題（指導原則）、第 3 題（擴闊強姦罪範圍）</p>
+  </div>
+
+  <div class="row gap">
+    <h3>留下的空白</h3>
+    <p>修例方向正確，但名字沒有改。只要罪名仍然叫「強姦」、仍然以「陽具插入陰道」為原型，法律語言就繼續把一部分倖存者排在外面。我們主張<b>以「未經同意下的性插入」</b>取代「強姦」，涵蓋任何性別的倖存者、以及以身體任何部分或物件進行的插入。</p>
+    <p><b>目的不是淡化「強姦」而是擴大保障範圍</b>。改名不等於減輕罪責，最高刑罰不應下調。</p>
+  </div>
+
+  <div class="card">
+    <div class="hd">意見卡 02 · 性別中立<span>Opinion Card 02 · Making the offence gender-neutral</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 可以直接抄的一句</div>
+        <div class="quote">我支持完善香港的性罪行法例。我特別希望當局落實以「未經同意下的性插入」罪行取締「強姦」，讓罪行涵蓋任何性別的倖存者，以及以身體任何部分或物件進行的插入。這是擴大保護範圍，而非減輕罪責，最高刑罰不應因此下調。
+          <div class="en-box"><span class="tag">EN</span>I support the reform of Hong Kong’s sexual offences law. I urge the Administration to replace the offence of “rape” with “non-consensual sexual penetration”, so that the offence covers survivors of any gender and penetration by any body part or object. This widens the scope of protection rather than diluting culpability, and the maximum penalty should not be reduced.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 換成你自己的理由（建議必填）</div>
+        <div class="quote g">這一點對我而言重要，因為＿＿＿＿＿＿＿＿＿＿。
+          <em>提示：你身邊有沒有人因為「不符合定義」而無法報案、或被告知「這不算強姦」？你希望法律用什麼名字稱呼發生在你身上的事？</em>
+          <div class="en-box"><span class="tag">EN</span>This matters to me because ＿＿＿＿＿＿＿＿＿＿.</div>
+        </div>
+      </div>
+      <div class="where"><b>貼去哪裡：意見書範本第三部份</b>（修訂方向）→「修例落實以『未經同意下的性插入』罪行取締『強姦』」；回應表格<b>第 1 題答「是」、第 3 題答「是」</b>。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="q3">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">問題 3</span><span class="qen">QUESTION 3</span></div>
+  <h2>不反抗，是不是就等於同意？<span class="en">If someone freezes instead of fighting back, is that consent?</span></h2>
+
+  <div class="row data">
+    <h3>身體的事實</h3>
+    <p>面對性侵，大部分人會僵住，動彈不得、不能反抗。這種反應叫「僵直反應」（tonic immobility），是不受意志控制的生理反應。</p>
+    <div class="stat">
+      <div><b>逾 70%</b><small>性侵倖存者在事發時出現不同程度的僵直反應</small></div>
+      <div><b>48%</b><small>出現嚴重僵直反應，即完全無法動作或發聲</small></div>
+    </div>
+    <p class="src">Möller, A., Söndergaard, H.P., &amp; Helström, L. (2017) “Tonic immobility during sexual assault — a common reaction predicting post-traumatic stress disorder and severe depression”, <em>Acta Obstet Gynecol Scand</em>, Vol 96(8), pp. 932–938.</p>
+  </div>
+
+  <div class="row gov">
+    <h3>政府的立場</h3>
+    <p>政府建議在法例內訂立「同意」的定義，並列明一系列<b>受害人被視為沒有同意的情況</b>。這是我們樂見的重要一步！</p>
+    <p class="arrow">→ 諮詢文件回應表格第 2 題</p>
+  </div>
+
+  <div class="row gap">
+    <h3>留下的三個空白</h3>
+    <p><b>一、</b>沒有明文寫出「單憑倖存者無反抗，不足以構成同意」。不寫出來，法庭就會繼續把僵直、屈服讀成默許。</p>
+    <p><b>二、明確要求同意須由當事人親自作出，</b>「沒有同意的情況」應該為非完全列表，否則清單反而會成為天花板。</p>
+    <p><b>三、</b>諮詢文件沒有為<b>「真誠錯誤相信對方同意」</b>的辯解設限。只要這個抗辯沒有門檻，被告仍可把倖存者的創傷反應說成「我以為佢願意」。應參考加拿大等地做法，要求該相信必須合理、並須有採取合理步驟確認同意。</p>
+  </div>
+
+  <div class="card">
+    <div class="hd">意見卡 03 · 同意的邊界<span>Opinion Card 03 · Where consent ends</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 可以直接抄的一句（可只選一項，也可三項全取）</div>
+        <div class="quote">在範疇（一）「未經同意下進行的性罪行」中，本人樂見當局建議訂立「同意」的定義。惟本人認為條文仍須：（一）明確界定「單憑倖存者無反抗不足以構成同意」；（二）以非完全列表方式列出「不能合理視作構成同意」的情況，並明確同意須由當事人親自作出；（三）就「真誠錯誤相信對方同意」的辯解設限，要求該相信須屬合理，並須有採取合理步驟確認同意。研究顯示逾七成性侵倖存者在事發時出現僵直反應，其中近半屬嚴重程度；若不在條文中處理，法庭將繼續把創傷反應誤讀為同意，未達立法原意。
+          <div class="en-box"><span class="tag">EN</span>On Area (1), non-consensual sexual offences, I welcome the proposal to define “consent” in statute. However, the provisions should further: (i) state expressly that the absence of physical resistance alone does not constitute consent; (ii) set out, as a non-exhaustive list, circumstances in which consent cannot reasonably be taken to have been given, and make clear that consent must be given by the person themselves; and (iii) place limits on the defence of honest but mistaken belief in consent, requiring that the belief be reasonable and that the accused took reasonable steps to ascertain consent. Research indicates that over 70% of survivors experience tonic immobility during an assault, with close to half experiencing it severely. Unless this is addressed in the provisions, courts will continue to read trauma responses as consent, defeating the purpose of the reform.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 換成你自己的理由（建議必填）</div>
+        <div class="quote g">這一點對我而言重要，因為＿＿＿＿＿＿＿＿＿＿。
+          <em>提示：你有沒有聽過「佢都無反抗」這句話？如果你或你身邊的人曾經在事發當時動不了、說不出話，你希望法律怎樣理解那一刻？</em>
+          <div class="en-box"><span class="tag">EN</span>This matters to me because ＿＿＿＿＿＿＿＿＿＿.</div>
+        </div>
+      </div>
+      <div class="where"><b>貼去哪裡：意見書範本第二部份</b>（你的立場）→ 選擇「範疇（一）未經同意下進行的性罪行」，然後填入上面的意見；回應表格<b>第 2 題答「是」</b>。如果你只寫一段，寫這一段。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="q4">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">問題 4</span><span class="qen">QUESTION 4</span></div>
+  <h2>被侵犯了一百次，法律只計得三次？<span class="en">Abused a hundred times, charged for three?</span></h2>
+
+  <div class="row now">
+    <h3>現行制度</h3>
+    <p>童年遭持續性侵的人，必須就<b>每一次獨立事件</b>分別舉證：哪一天、哪一個房間、第幾次、穿什麼衣服。做不到，那一次就不算。結果是控方往往只能從多年、數十甚至上百次侵犯中，抽取幾件記得最清楚的事件來檢控。</p>
+    <p>這等於要求一個成年人準確回憶童年細節，並且無視兒童倖存者在認知能力與心理創傷上的限制。立法會早在 2002 年的文件已經提出過持續性侵犯的檢控問題。</p>
+  </div>
+
+  <div class="row data">
+    <h3>數字有多懸殊</h3>
+    <div class="stat">
+      <div><b>60%</b><small>兒童性侵個案屬持續發生，並非單一事件</small></div>
+      <div><b>只有 30%</b><small>兒童性侵個案曾經報案</small></div>
+      <div><b>9.5 年</b><small>由事發到求助的中位延遲（約 3,450 日）</small></div>
+      <div><b>35 日</b><small>非兒童個案的中位延遲，報案率 45%</small></div>
+    </div>
+    <p class="src">風雨蘭《個案回溯研究統計報告 2019–2023》。持續、隱蔽、延遲，正是兒童性侵的常態，而現行舉證方式恰好與這個常態相反。</p>
+  </div>
+
+  <div class="row gov">
+    <h3>政府的立場</h3>
+    <p>範疇（二）涉及兒童的性罪行有多項新增建議：刑事化在兒童在場下進行性行為、向兒童發送性影像、為性目的誘識兒童、安排或利便干犯兒童性罪行，並賦予域外法律效力。這些都是實質進展。</p>
+    <p class="arrow">→ 諮詢文件回應表格第 6、7、8 題</p>
+  </div>
+
+  <div class="row gap">
+    <h3>留下的空白</h3>
+    <p>範疇（二）由頭到尾<b>沒有處理「持續性侵犯兒童」的檢控漏洞</b>。我們要求新增獨立的「持續兒童性侵犯」罪行，讓控方可以就一段持續的侵犯期間整體檢控，而不必把一段童年切成一件一件要求倖存者逐件重建。</p>
+  </div>
+
+  <div class="card">
+    <div class="hd">意見卡 04 · 持續兒童性侵犯<span>Opinion Card 04 · Persistent child sexual abuse</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 可以直接抄的一句</div>
+        <div class="quote">除了諮詢文件中的內容，本人希望當局考慮新增「持續兒童性侵犯」罪行。範疇（二）涉及兒童的性罪行未有處理「持續性侵犯兒童」的檢控漏洞：現行制度下，童年遭持續性侵的倖存者須就每一獨立事件舉證，控方往往只能在多次侵犯中抽取數件事件檢控。本地服務數據顯示，約六成兒童性侵個案屬持續發生，只有三成曾經報案，由事發至求助的中位延遲達九年半。要求倖存者準確回憶兒時性侵的個別細節，無視兒童倖存者的認知能力與心理創傷限制，亦令大量持續侵犯無法完整入罪。
+          <div class="en-box"><span class="tag">EN</span>Beyond the proposals in the consultation paper, I urge the Administration to introduce an offence of persistent child sexual abuse. Area (2) does not address the prosecutorial gap for ongoing abuse: under the present law, a survivor of prolonged childhood abuse must prove each incident separately, so the prosecution can often charge only a handful of incidents out of many. Local service data indicate that around 60% of child sexual abuse cases involve ongoing abuse, only about 30% are ever reported, and the median delay between the abuse and seeking help is about nine and a half years. Requiring survivors to recall the particulars of individual childhood incidents disregards the cognitive and trauma-related limits of child survivors, and leaves sustained abuse substantially unpunished.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 換成你自己的理由（建議必填）</div>
+        <div class="quote g">這一點對我而言重要，因為＿＿＿＿＿＿＿＿＿＿。
+          <em>提示：你記得自己小學三年級某一天的細節嗎？如果法律要求你記得，你做得到嗎？</em>
+          <div class="en-box"><span class="tag">EN</span>This matters to me because ＿＿＿＿＿＿＿＿＿＿.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb p">▲ 想寫多一點（可選）</div>
+        <div class="quote p">可一併在第三部份提出：為兒童設立一站式性暴力支援中心；為警方增設性暴力倖存者取證手冊與訓練。</div>
+      </div>
+      <div class="where"><b>貼去哪裡：意見書範本第三部份</b>（修訂方向）→「新增『持續兒童性侵犯』法例」；回應表格<b>第 6、7、8 題答「是」</b>。</div>
+      <div class="where" style="background:var(--pill-green);color:#14543A"><b>出處</b>：風雨蘭《個案回溯研究統計報告 2019–2023》；立法會 CB(2)1617/01-02(08) 號文件（2002 年 4 月 22 日）。詳見文末參考資料。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="q5">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">問題 5</span><span class="qen">QUESTION 5</span></div>
+  <h2>有人用 AI 把你的臉造成裸照，法律管不管？<span class="en">Someone used AI to put your face on a nude. Is that a crime?</span></h2>
+
+  <div class="row now">
+    <h3>現行法律</h3>
+    <p>香港近年已把未經同意下<b>拍攝、發布私密影像</b>列為罪行。但條文的原型是<b>「真實拍下來的影像」</b>：由 AI 生成、換臉、深偽（deepfake）合成的私密影像，是否落入「私密影像」的定義，並不清楚。</p>
+    <p>2025 年香港發生的深偽個案，一名男學生以同學的社交媒體相片生成大量偽造私密影像。由於影像從未發布，最終沒有被檢控。<b>製作本身，目前近乎無法可依。</b></p>
+  </div>
+
+  <div class="row gov">
+    <h3>政府的立場</h3>
+    <p>政府在範疇（四）雜項性罪行提出多項更新，並在範疇（五）建議<b>擴大處置令</b>——這是實質進展，法庭可就相關物品作出處置。政府亦承認現行法例「未能與時並進」、用詞過時。</p>
+    <p class="arrow">→ 對應諮詢文件範疇（四）及範疇（五）</p>
+  </div>
+
+  <div class="row gap">
+    <h3>留下的空白</h3>
+    <p><b>一、只罰「發布」，不罰「製作」。</b>深偽的傷害不是從發布那一刻開始的：影像一旦存在，就可以被交易、勒索、外洩。我們主張把未經同意製作深偽私密影像<b>本身</b>刑事化，不必等到發布。</p>
+    <p><b>二、處置令的範圍要跟上技術。</b>擴闊處置令，使法庭可命令刪除、銷毀影像檔案及其備份，並涵蓋用以生成影像的模型檔案與素材。</p>
+  </div>
+
+  <div class="card">
+    <div class="hd">意見卡 05 · 深偽私密影像<span>Opinion Card 05 · Deepfake intimate images</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 可以直接抄的一句</div>
+        <div class="quote">除了諮詢文件中的內容，本人希望當局把<b>未經同意下製作深偽私密影像</b>刑事化，並相應擴闊處置令的適用範圍，使法庭可命令刪除或銷毀有關影像及其備份。現行條文以真實拍攝的影像為原型，未明確涵蓋以人工智能生成或換臉合成的私密影像；而在製作與發布之間，倖存者已可能面對勒索、傳閱與外洩的風險。本地曾有以同學社交媒體相片生成偽造私密影像的個案，因影像未經發布而未被檢控。法例應處理影像被製造出來這件事本身，而不是等到損害擴散之後。
+          <div class="en-box"><span class="tag">EN</span>Beyond the proposals in the consultation paper, I urge the Administration to criminalise the <b>creation</b> of non-consensual deepfake intimate images, and to widen the scope of disposal orders so that courts may order the deletion or destruction of such images and their copies. The existing provisions are modelled on images that were actually recorded, and do not clearly cover intimate images generated or face-swapped by artificial intelligence. Between creation and distribution, a survivor may already face extortion, circulation and leakage. A local case involving fabricated intimate images generated from a classmate’s social media photographs resulted in no prosecution because the images were never published. The law should address the making of the image itself, rather than waiting until the harm has spread.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 換成你自己的理由（建議必填）</div>
+        <div class="quote g">這一點對我而言重要，因為＿＿＿＿＿＿＿＿＿＿。
+          <em>提示：你有沒有把自己的相片放上網？如果有人用那些相片造出一張你的裸照，而法律說「未發布就不算」，你會怎樣想？</em>
+          <div class="en-box"><span class="tag">EN</span>This matters to me because ＿＿＿＿＿＿＿＿＿＿.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb p">▲ 想寫多一點（可選）</div>
+        <div class="quote p">可一併要求：處置令涵蓋雲端備份與生成模型檔案；為倖存者提供快速下架與求助途徑。</div>
+      </div>
+      <div class="where"><b>貼去哪裡：意見書範本第三部份</b>（諮詢文件以外的修訂方向）→「把製作未經同意的深偽私密影像刑事化，並擴闊處置令適用範圍」。若你選擇在第二部份只寫一個範疇，仍建議寫範疇（一）。</div>
+      <div class="where">出處：2025 年深偽個案引自風雨蘭〈港大 Deepfake 事件爭議〉（2025 年 8 月 22 日）。詳見文末參考資料。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="q6">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">問題 6</span><span class="qen">QUESTION 6</span></div>
+  <h2>偷拍是罪行，那支針孔鏡頭本身呢？<span class="en">Voyeurism is a crime. Why isn’t the hidden camera?</span></h2>
+
+  <div class="row now">
+    <h3>現行法律</h3>
+    <p>偷拍與發布私密影像已經入罪，但入罪的是<b>行為</b>，不是<b>器材</b>。偽裝成充電器、掛鈎、火警鐘、原子筆的針孔攝錄機，在香港可以公開買賣、自由持有，不需牌照、不需申報、不會追蹤。</p>
+    <p>換句話說：法律在事後追究拍攝者，卻讓任何人在事前隨手買到工具。</p>
+  </div>
+
+  <div class="row gov">
+    <h3>政府的立場</h3>
+    <p>範疇（四）雜項性罪行更新了若干過時罪行與用詞，範疇（五）加強對受害人的保護。政府的整體取向是<b>使法例與時並進</b>，這正是我們引用的有力理由。</p>
+    <p class="arrow">→ 對應諮詢文件範疇（四）</p>
+  </div>
+
+  <div class="row gap">
+    <h3>留下的空白</h3>
+    <p>諮詢文件<b>完全沒有觸及偷拍器材的供應鏈</b>。我們要求立法規管針孔攝錄機的<b>買賣及持有</b>，例如設立登記或發牌制度、限制以偽裝形式出售、就無合理辯解而持有偽裝攝錄器材訂立罪行。</p>
+    <p>這是意見書中<b>唯一一項預防性建議</b>：其餘六項處理事後如何究責，這一項處理事前如何減少受害。</p>
+  </div>
+
+  <div class="card">
+    <div class="hd">意見卡 06 · 針孔攝錄機<span>Opinion Card 06 · Regulating covert cameras</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 可以直接抄的一句</div>
+        <div class="quote">除了諮詢文件中的內容，本人希望當局立法規管針孔攝錄機的買賣及持有。現行法例只在偷拍行為發生後追究責任，卻容許偽裝成日常物品的攝錄器材公開發售及自由持有。當局可考慮設立登記或發牌制度、限制以偽裝形式出售有關器材，並就無合理辯解而持有偽裝攝錄器材訂立罪行。此項屬預防性措施，可在傷害發生之前減少受害人數，與當局「使法例與時並進」的政策目標一致。
+          <div class="en-box"><span class="tag">EN</span>Beyond the proposals in the consultation paper, I urge the Administration to regulate the sale and possession of covert (pinhole) recording devices. The present law addresses liability only after an act of voyeurism has occurred, while devices disguised as everyday objects remain freely available for sale and possession. The Administration should consider a registration or licensing regime, restrictions on the sale of disguised recording devices, and an offence of possessing such a device without reasonable excuse. This is a preventive measure that reduces the number of survivors before harm occurs, consistent with the stated objective of keeping the law up to date.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 換成你自己的理由（建議必填）</div>
+        <div class="quote g">這一點對我而言重要，因為＿＿＿＿＿＿＿＿＿＿。
+          <em>提示：你有沒有在酒店房、更衣室、公廁裡檢查過鏡頭？那幾秒鐘的警覺，是不是本來就不應該由你來承擔？</em>
+          <div class="en-box"><span class="tag">EN</span>This matters to me because ＿＿＿＿＿＿＿＿＿＿.</div>
+        </div>
+      </div>
+      <div class="where"><b>貼去哪裡：意見書範本第三部份</b>（諮詢文件以外的修訂方向）→「立法規管買賣及持有針孔攝錄機」。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="q7">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">問題 7</span><span class="qen">QUESTION 7</span></div>
+  <h2>你走進警署之後，會發生什麼事？<span class="en">You walk into a police station. What happens next?</span></h2>
+
+  <div class="row data">
+    <h3>現實數據</h3>
+    <div class="stat">
+      <div><b>逾 60%</b><small>報案個案在司法程序中流失</small></div>
+      <div><b>48.4%</b><small>流失原因：證據不足</small></div>
+      <div><b>37.6%</b><small>流失原因：倖存者撤銷；其中逾 95% 表示無法承受司法程序</small></div>
+    </div>
+    <div class="stat">
+      <div style="flex:1 1 100%"><b>56.8% → 41.4%</b><small>報案率持續下跌：2009–13 年 56.8%、2014–18 年 44.1%、2019–23 年 41.4%</small></div>
+    </div>
+    <p class="src">風雨蘭《個案回溯研究統計報告 2019–2023》。<b>不是案件變少，是人不再報案。</b>倖存者撤銷的主因不是「後悔」，而是程序本身難以承受。</p>
+  </div>
+
+  <div class="row gov">
+    <h3>政府的立場（這一節請認真讀）</h3>
+    <p>範疇（五）「其他相關修訂：加強對性罪行受害人的保護」是政府這次<b>確有實質推進</b>的部分：擴大「指明性罪行」以保障受害人身分保密、禁止就受害人與他人的性經歷作盤問、容許以電視直播方式作證、擴大處置令、廢除相關監護權安排。</p>
+    <p>這些改動方向，不同倡議組織的建議書中亦明確表示同意。</p>
+  </div>
+
+  <div class="row gap">
+    <h3>留下的空白</h3>
+    <p>範疇（五）集中在<b>法庭之內</b>。但倖存者流失的位置，多數在法庭之前：<b>報案、調查、判刑</b>，諮詢文件完全沒有觸及。我們要求：</p>
+    <p><b>一、受害者個人陳述（VPS）。</b>容許倖存者在判刑階段提交個人陳述，說明事件對其生活造成的影響。</p>
+    <p><b>二、把創傷知情（trauma-informed）寫進制度。</b>包括為警方增設性暴力倖存者取證手冊與定期訓練、規範法庭盤問的時限與用語、避免重複覆述事發經過等一系列具體要求。</p>
+    <p>一個會令人中途放棄的程序，等於一條寫得再好也用不到的法律。</p>
+  </div>
+
+  <div class="card">
+    <div class="hd">意見卡 07 · 報案之後<span>Opinion Card 07 · After you report</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 可以直接抄的一句</div>
+        <div class="quote">本人樂見範疇（五）加強對性罪行倖存者保護的建議，包括保障倖存者身分保密、禁止就倖存者的性經歷作盤問，以及容許以電視直播方式作證。惟有關建議集中於法庭審訊階段，未有處理報案、調查及判刑三個環節。本人希望當局：（一）容許倖存者在判刑階段提交「受害者個人陳述」；（二）把創傷知情原則納入制度，包括為警方增設性暴力倖存者取證手冊及定期訓練，並就法庭盤問的時限與用語訂立規範。本地數據顯示，逾六成報案個案於司法程序中流失，其中因倖存者撤銷而終止的個案，逾九成半表示無法承受司法程序；報案率亦由 2009–13 年的 56.8% 跌至 2019–23 年的 41.4%。若程序本身令人卻步，實體法的修訂將無從發揮作用。
+          <div class="en-box"><span class="tag">EN</span>I welcome the proposals under Area (5) to strengthen the protection of victims of sexual offences, including safeguarding the confidentiality of a survivor’s identity, prohibiting cross-examination on the survivor’s sexual history, and allowing evidence to be given by live television link. These proposals, however, are confined to the trial stage and do not address reporting, investigation or sentencing. I urge the Administration to: (i) allow survivors to submit a Victim Personal Statement at the sentencing stage; and (ii) embed trauma-informed principles in practice, including an evidence-gathering manual and regular training for the Police on handling survivors of sexual violence, and standards governing the duration and language of cross-examination. Local data indicate that over 60% of reported cases are lost during the criminal justice process; among cases discontinued because the survivor withdrew, over 95% cited an inability to endure the process; and the reporting rate fell from 56.8% in 2009–13 to 41.4% in 2019–23. If the process itself deters survivors, reform of the substantive law cannot take effect.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 換成你自己的理由（建議必填）</div>
+        <div class="quote g">這一點對我而言重要，因為＿＿＿＿＿＿＿＿＿＿。
+          <em>提示：如果今晚有朋友問你「我應唔應該去報案」，你答得出口嗎？你希望自己可以怎樣答？</em>
+          <div class="en-box"><span class="tag">EN</span>This matters to me because ＿＿＿＿＿＿＿＿＿＿.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb p">▲ 想寫多一點（可選）</div>
+        <div class="quote p">可一併在第三部份要求配套：一站式性暴力支援中心；避免倖存者向不同部門重複覆述事發經過；為前線人員提供定期而非一次性的訓練。</div>
+      </div>
+      <div class="where"><b>貼去哪裡：意見書範本第三部份後半</b>（配套及程序改善）→「受害者個人陳述」及「創傷知情與警方處理標準」。如果你在第二部份想同時稱許政府，可寫「本人支持範疇（五）加強受害人保護的建議」。</div>
+      <div class="where" style="background:var(--pill-green);color:#14543A"><b>出處</b>：本單元所有百分比引自風雨蘭《個案回溯研究統計報告 2019–2023》。詳見文末參考資料。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit refs" id="refs">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">參考資料</span><span class="qen">REFERENCES</span></div>
+  <h2>參考資料<span class="en">Sources cited, in order of appearance</span></h2>
+  <p style="color:var(--soft);margin:-4px 0 26px">按文中出現次序排列。格式參考 APA 第 7 版，並為一般讀者保留中文書目資料。</p>
+
+  <ol>
+    <li>
+      <span class="claim">「政府自己列出現行法例六項缺陷⋯⋯諮詢文件自訂的六項原則：法例清晰明確／尊重性自主權／保護原則／無分性別／避免基於性傾向作區別／符合《基本法》與人權公約」（問題一、二、三、四、五、六、七）</span>
+      <span class="cite">保安局（2026）。《完善香港的性罪行法例》公眾諮詢文件。香港：香港特別行政區政府保安局。</span>
+    </li>
+    <li>
+      <span class="claim">「『強姦』的定義只涵蓋男性以陽具插入女性陰道」；深偽及私密影像相關條文（問題二、五）</span>
+      <span class="cite">《刑事罪行條例》（第 200 章）。香港特別行政區法例。取自香港電子版香港法例（elegislation.gov.hk）。</span>
+    </li>
+    <li>
+      <span class="claim">「逾 70% 性侵倖存者在事發時出現不同程度的僵直反應；48% 出現嚴重僵直反應，即完全無法動作或發聲」（問題三）</span>
+      <span class="cite">Möller, A., Söndergaard, H. P., &amp; Helström, L. (2017). Tonic immobility during sexual assault — a common reaction predicting post-traumatic stress disorder and severe depression. <em>Acta Obstetricia et Gynecologica Scandinavica, 96</em>(8), 932–938.</span>
+      <span class="note">研究對象為瑞典一所急症性侵中心的 298 名求助者。文中「逾 70%」與「48%」兩項數字出自該文的結果部分。</span>
+    </li>
+    <li>
+      <span class="claim">「立法會早在 2002 年的文件已經提出過持續性侵犯的檢控問題」（問題四）</span>
+      <span class="cite">立法會秘書處（2002 年 4 月 22 日）。<em>建議訂立持續性侵犯兒童罪行的資料文件</em>（立法會 CB(2)1617/01-02(08) 號文件）。司法及法律事務委員會會議。<a href="https://www.legco.gov.hk/yr01-02/chinese/panels/ajls/papers/aj0422cb2-1617-8c.pdf">legco.gov.hk（PDF）</a></span>
+      <span class="note">持續性侵兒童的檢控困難早於 2002 年已在立法會層面提出，二十多年後仍未入法。</span>
+    </li>
+    <li>
+      <span class="claim">「約六成兒童性侵個案屬持續發生；只有三成曾經報案；由事發到求助的中位延遲 9.5 年（約 3,450 日）；非兒童個案中位延遲 35 日、報案率 45%」（問題四）</span>
+      <span class="cite">關注婦女性暴力協會・風雨蘭（2024）。<em>風雨蘭個案回溯研究統計報告 2019–2023</em>。香港：關注婦女性暴力協會。<a href="https://rainlily.org.hk/publication/2024/retro">rainlily.org.hk/publication/2024/retro</a></span>
+      <span class="note">兒童性侵相關百分比、中位延遲及報案率均出自該報告的統計部分。</span>
+    </li>
+    <li>
+      <span class="claim">「2025 年香港發生的深偽個案，一名男學生以同學的社交媒體相片生成大量偽造私密影像⋯⋯最終沒有被檢控」（問題五）</span>
+      <span class="cite">關注婦女性暴力協會・風雨蘭（2025 年 8 月 22 日）。〈【性／別新聞台】港大 Deepfake 事件爭議〉。<a href="https://rainlily.org.hk/anti480/news/2025/deepfake">rainlily.org.hk/anti480/news/2025/deepfake</a></span>
+      <span class="note">即文中所述 2025 年深偽個案（香港大學事件）。</span>
+    </li>
+    <li>
+      <span class="claim">「逾 60% 報案個案在司法程序中流失；48.4% 因證據不足；37.6% 因倖存者撤銷，其中逾 95% 表示無法承受司法程序；報案率由 2009–13 年 56.8% 跌至 2014–18 年 44.1%、2019–23 年 41.4%」（問題七）</span>
+      <span class="cite">關注婦女性暴力協會・風雨蘭（2024）。<em>風雨蘭個案回溯研究統計報告 2019–2023</em>。香港：關注婦女性暴力協會。<a href="https://rainlily.org.hk/publication/2024/retro">rainlily.org.hk/publication/2024/retro</a>（同上）</span>
+      <span class="note">司法程序流失率、撤銷原因及三個年代報案率均出自該報告的統計部分。</span>
+    </li>
+    <li>
+      <span class="claim">全份懶人包的論點框架、意見卡草稿及倡議要求</span>
+      <span class="cite">We Are X · 性罪行法律改革關注組（2026）。就「完善香港的性罪行法例」公眾諮詢提交的意見書及相關 Instagram 帖文〔@we_are_x_hk〕。</span>
+    </li>
+    <li>
+      <span class="claim">「真誠錯誤相信對方同意」須屬合理、並須採取合理步驟確認同意的比較法參考（問題三）</span>
+      <span class="cite">加拿大《刑事法典》（Criminal Code, R.S.C. 1985, c. C-46），第 273.2 條。</span>
+    </li>
+  </ol>
+  </div>
+</section>
+
+<section class="unit" id="about">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">資料使用</span><span class="qen">ABOUT &amp; TERMS OF USE</span></div>
+  <h2>關於這份材料<span class="en">Who made it, and how you may use it</span></h2>
+
+  <div class="notice">
+    <h3>製作與資料來源</h3>
+    <p>此性罪行法律改革懶人包由<b>一坪半 性別空間</b>與<b>李薇婷博士</b>共同製作及整合，目的是回饋社群，讓更多人有能力參與這次性罪行法律改革的公眾諮詢。主要參考資訊來自 <b>We Are X · 性罪行法律改革關注組</b>（Instagram @we_are_x_hk）。</p>
+    <p>我們已力求資訊準確。若發現內容有不完整或不準確之處，歡迎告知，我們會盡快更正並更新版本。</p>
+
+    <h3>使用範圍</h3>
+    <p>本材料<b>僅供公眾參考及公民教育用途，並不構成法律意見</b>。如涉及個別個案，請諮詢律師或專業支援機構。任何人不得將本內容用於違法用途、商業牟利、誤導公眾，或任何損害倖存者權益的用途。</p>
+    <p>內容以撰寫當日（2026 年 7 月）可取得的政府諮詢文件及公開資料為準；法例及諮詢安排其後如有更新，以政府公佈為準。</p>
+
+    <h3>轉載與分享</h3>
+    <p>歡迎自由轉載、列印及分享，惟請保持內容完整、不作扭曲，並註明以下出處：</p>
+    <div class="cred">「此性罪行法律改革懶人包由一坪半 性別空間（Instagram @onebookhalf_genderspace）與李薇婷博士（@bao_mtli）共同製作及整合，主要參考資訊來自 We Are X · 性罪行法律改革關注組。」</div>
+
+    <h3>閱讀提醒</h3>
+    <p>本材料涉及性暴力內容，閱讀時可能觸動情緒。請按自己的節奏閱讀，有需要時暫停，或聯絡可信任的人及專業支援服務。</p>
+  </div>
+  </div>
+</section>
+
+<div class="parts" style="margin-top:10px">
+  <p><b>七條問題到此為止。</b>接下來是行動篇——三步、最短意見書範本、回應表格、遞交方法。如果你只有三分鐘，直接讀下面這部分。</p>
+</div>
+
+<header class="top">
+  <div class="part">第二部分 ／ PART TWO　行動篇</div>
+  <h1>「我不懂法律，我寫得出什麼？」<br>——三分鐘就夠。</h1>
+  <p class="sub">“I’m not a lawyer.” You don’t need to be. Three minutes is enough.</p>
+  <div class="clock">
+    <div class="chip hot">公眾諮詢截止：2026 年 8 月 5 日</div>
+    <div class="chip">只有三分鐘就從這一頁開始</div>
+    <div class="chip">不需要讀完前面七條問題</div>
+  </div>
+</header>
+
+<div class="panels">
+<div class="legend">
+  <b>怎樣用這一頁</b>
+  <ul>
+    <li><span class="sw" style="background:#141414"></span><b>黑字</b>＝直接複製，不用改</li>
+    <li><span class="sw" style="background:#1F7A4D"></span><b>綠字</b>＝只需填這一句，也只有這一句非填不可</li>
+    <li><span class="sw" style="background:#6B4BA8"></span><b>紫字</b>＝告訴你交去哪裏、怎樣交</li>
+  </ul>
+  <p style="margin:10px 0 0;color:var(--mute)"><b>這一頁可以獨立使用</b>：你不需要讀過第一部分的七條問題，也不需要引法例條文。一封三句話的意見書，與一封三頁的意見書，同樣算一份。</p>
+  <p style="margin:10px 0 0;color:var(--mute)"><b>關於「倖存者」與「受害人」</b>：本文一律稱經歷性暴力的人為<b>「倖存者」</b>，只有在引述政府文件、官方罪行名稱或範疇名稱時，才保留法律用語<b>「受害人」</b>。</p>
+</div>
+
+<div class="toc">
+  <b>三分鐘怎樣分</b>
+  <ol>
+    <li><a href="#steps">寫一句立場（約 30 秒）</a></li>
+    <li><a href="#steps">選一個範疇，拋一張意見卡進去（約 1 分鐘）</a></li>
+    <li><a href="#steps">加一句只有你寫得出的話（約 1 分鐘）</a></li>
+  </ol>
+  <p style="margin:14px 0 0;color:var(--mute)">剩下的 30 秒：加一句不公開身份的聲明（如需要），然後發電郵。或者直接用<a href="#form">回應表格</a>，更快。</p>
+</div>
+</div>
+
+<section class="unit" id="steps">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">三步</span><span class="qen">THREE STEPS</span></div>
+  <h2>三步，三分鐘<span class="en">Three steps, three minutes</span></h2>
+
+  <div class="row now">
+    <h3>第一步　約 30 秒</h3>
+    <p>寫一句立場：<b>「本人支持完善香港的性罪行法例。」</b></p>
+  </div>
+
+  <div class="row gov">
+    <h3>第二步　約 1 分鐘</h3>
+    <p>選<b>一個</b>範疇，拋一張意見卡進去。猶豫的話，寫<b>範疇（一）未經同意下進行的性罪行</b>（見第一部分問題三的意見卡）。</p>
+    <p class="arrow">→ 一個範疇、一張意見卡，已經足夠。不需要對每一個範疇都有看法。</p>
+  </div>
+
+  <div class="row gap">
+    <h3>第三步　約 1 分鐘（最重要的一步）</h3>
+    <p>加一句只有你寫得出的話：<b>「這一點對我而言重要，因為……」</b>這一句比上面所有法律詞彙都重要。</p>
+  </div>
+
+  <div class="row data">
+    <h3>剩下的 30 秒</h3>
+    <p>加一句不公開身份的聲明（如需要），然後發電郵。</p>
+    <div class="stat">
+      <div><b>30 秒</b><small>一句立場</small></div>
+      <div><b>1 分鐘</b><small>一張意見卡</small></div>
+      <div><b>1 分鐘</b><small>你自己的一句話</small></div>
+      <div><b>30 秒</b><small>聲明與寄出</small></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="tmpl">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">意見書範本</span><span class="qen">SUBMISSION TEMPLATE</span></div>
+  <h2>一封完整的意見書（最短版）<span class="en">A complete submission, minimum length</span></h2>
+
+  <div class="card">
+    <div class="hd">意見書範本 · 直接複製<span>Copy as is · fill in the green line only</span></div>
+    <div class="bd">
+      <div class="blk">
+        <div class="lb k">■ 中文（只需填綠字部分）</div>
+        <div class="quote">收：保安局（sexualoffences@sb.gov.hk）　主旨：就「完善香港的性罪行法例」公眾諮詢提交意見<br><br>敬啟者：<br><br>本人支持完善香港的性罪行法例，並就範疇（一）「未經同意下進行的性罪行」提出以下意見：本人樂見當局建議訂立「同意」的定義，惟條文須明確載明單憑倖存者無反抗不足以構成同意，並就「真誠錯誤相信對方同意」的辯解設限。
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb g">● 接下去這一句，非填不可</div>
+        <div class="quote g">這一點對本人而言重要，因為＿＿＿＿＿＿＿＿＿＿。
+          <em>提示：不用寫得完整或理性。你可以寫你諗過的話、你在意的人、你不想再看到的新聞。一句就夠。</em>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="lb k">■ 結尾（不公開身份可保留這一句）</div>
+        <div class="quote">本人不欲公開身份。<br><br>此致　＿＿＿＿＿（姓名或稱謂）　＿＿＿＿＿（日期）</div>
+      </div>
+      <div class="blk">
+        <div class="lb k">■ English（英文遞交同樣有效）</div>
+        <div class="quote">To: Security Bureau (sexualoffences@sb.gov.hk)　Subject: Submission to the public consultation on “Improving Hong Kong’s Sexual Offences Law”<br><br>Dear Sir or Madam,<br><br>I support the reform of Hong Kong’s sexual offences law. On Area (1), non-consensual sexual offences, I welcome the proposal to define “consent” in statute. I urge that the provisions state expressly that the absence of physical resistance alone does not constitute consent, and that limits be placed on the defence of honest but mistaken belief in consent.<br><br>This matters to me because ＿＿＿＿＿.<br><br>I request that my identity not be disclosed.<br><br>Yours faithfully, ＿＿＿＿＿ (name or description)　＿＿＿＿＿ (date)</div>
+      </div>
+      <div class="where"><b>這已經是一封完整的意見書。</b>不需要引條文，不需要長。交去哪裏、怎樣交，見頁尾三個方法。</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="form">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">更快的方法</span><span class="qen">RESPONSE FORM</span></div>
+  <h2>還有一個更快捷方法：回應表格<span class="en">There is an even faster way: the response form</span></h2>
+
+  <div class="row now">
+    <h3>打完勾，加一句自己的話，就可以交</h3>
+    <p>諮詢文件附有一份回應表格，十條問題只需答「是」或「否」。<b>第 1 題問的正是政府自己的六項指導原則。</b>打完勾，在表格後面加一句自己的話，就可以交。你不需要對每一題都有看法。</p>
+    <p class="src">十條問題的原文與題號以諮詢文件及官方表格為準；本頁不轉述其他題目内容。</p>
+  </div>
+  </div>
+</section>
+
+<section class="unit" id="worry">
+  <div class="unit-body">
+  <div class="qlabel"><span class="qnum">兩個擔心</span><span class="qen">TWO COMMON WORRIES</span></div>
+  <h2>兩件大家容易擔心的事<span class="en">Two things people worry about</span></h2>
+
+  <div class="row data">
+    <h3>「大家寫得一樣，會不會白寫？」</h3>
+    <p>內容相同的意見書有機會被合併歸納，但<b>提交仍然有效</b>。所以我們才把綠字那一句留給你——一句自己的話，就不再是複製品。</p>
+  </div>
+
+  <div class="row gap">
+    <h3>「我不想被人知道。」</h3>
+    <p>在結尾加一句即可：「本人不欲公開身份」、「本人要求將身份及意見保密」，或「本人同意公開姓名及意見，但不包括聯絡資料」。</p>
+  </div>
+  </div>
+</section>
+
+<footer id="send">
+  <p><b>三個方法交出去（截止 2026 年 8 月 5 日）</b></p>
+  <div class="how">
+    <div><b>電郵</b>sexualoffences@sb.gov.hk</div>
+    <div><b>傳真</b>2524 3762</div>
+    <div><b>郵寄</b>香港添馬添美道 2 號 政府總部東翼 8 樓　保安局 A 組 －「完善香港的性罪行法例」公眾諮詢</div>
+  </div>
+
+  <p><b>你可以不公開身份。</b>在意見書結尾加上一句即可：「本人不欲公開身份」，或「本人要求將身份及意見保密」，或「本人同意公開姓名及意見，但不包括聯絡資料」。</p>
+  <p><b>照顧自己。</b>閱讀諮詢文件與撰寫意見書可能會觸動情緒。建議你在撰寫前與可信任的支援者商討，並在有需要時向輔導員尋求支援。</p>
+
+  <p style="margin-top:18px">本懶人包由一坪半和李薇婷 @bao_mtli 🍭聯手製作，內容整合自 @we_are_x_hk《就保安局性罪行法律改革諮詢之意見書》</p>
+  <p>本作品採用「知識共享 署名-非商業性使用-相同方式共享 4.0 國際」授權條款（CC BY-NC-SA 4.0）。</p>
+</footer>
+
+</div>
+</body>
+</html>
